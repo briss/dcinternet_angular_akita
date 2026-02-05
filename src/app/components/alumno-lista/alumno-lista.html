@@ -1,0 +1,41 @@
+<h1>Alumnos Store</h1>
+
+<div class="container">
+  <div class="column left-column">
+    <table>
+        <tbody>
+            @for(alumno of alumnos$ | async; track alumno.id) {
+                <tr>
+                    <td>
+                        <input type="checkbox" (change)="inscribirAlumno(alumno.id)" />
+                        {{ alumno.nombre }}
+                    </td>
+                    <td>
+                        <button (click)="borrarAlumno(alumno.id)" class="boton boton2">🗑️</button>
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+  </div>
+
+  <div class="column right-column">
+    <fieldset>
+        <legend>Alumno</legend>
+
+        <form [formGroup]="formaAlumno" (ngSubmit)="agregarAlumno()">
+            <div>
+                <input type="text" placeholder="Nombre" formControlName="nombre" />
+            </div>
+            <div>
+                <input type="text" placeholder="Correo" formControlName="correo" />
+            </div>
+            <div>
+                <input type="checkbox" id="inscrito" formControlName="inscrito" />
+                <label for="inscrito">Inscrito</label>
+            </div>
+            <button>Agregar alumno</button>
+        </form>
+    </fieldset>
+  </div>
+</div>
